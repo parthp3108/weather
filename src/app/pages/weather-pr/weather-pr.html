@@ -1,0 +1,38 @@
+<div class="main">
+
+  <h3>My Weather App</h3>
+  <div class="search-box">
+    <input type="text" placeholder="Search Your City" [(ngModel)]="city">
+
+    <button (click)="getCityWeather()">Search</button>
+  </div>
+
+
+
+  <div class="" *ngIf="weatherData">
+    <h1><span>🌤️</span>{{convertToCelsius(weatherData?.list[0].main?.temp)}}°C</h1>
+
+
+  </div>
+
+  <div *ngIf="weatherData">
+    <h1>{{weatherData?.city?.name}}, {{weatherData?.city?.country}}</h1>
+
+  </div>
+  <div class="description-box" *ngIf="weatherData">
+
+
+    <div class="weather-desc">
+      <h3><span>☁️</span>{{weatherData?.list[0].weather[0].description}}</h3>
+
+    </div>
+    <div class="weather-desc">
+      <h3><span>💨</span>{{weatherData?.list[0].wind?.speed}}kmph</h3>
+
+    </div>
+    <div class="weather-desc">
+      <h3><span>💧</span>{{weatherData?.list[0].main?.humidity}}%</h3>
+
+    </div>
+  </div>
+</div>
